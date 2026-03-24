@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Hours Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Study Planner</h1>
+        <p class="subtitle">Plan your weekly study schedule</p>
+        
+        <!-- Step 1: Daily Hours -->
+        <div id="step1" class="step-container">
+            <h2>Step 1: Available Study Hours</h2>
+            <p class="step-description">Enter how many hours you can study each day</p>
+            
+            <div class="form-group">
+                <div class="day-input">
+                    <label for="monday">Monday</label>
+                    <input type="number" id="monday" name="monday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="tuesday">Tuesday</label>
+                    <input type="number" id="tuesday" name="tuesday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="wednesday">Wednesday</label>
+                    <input type="number" id="wednesday" name="wednesday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="thursday">Thursday</label>
+                    <input type="number" id="thursday" name="thursday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="friday">Friday</label>
+                    <input type="number" id="friday" name="friday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="saturday">Saturday</label>
+                    <input type="number" id="saturday" name="saturday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+                
+                <div class="day-input">
+                    <label for="sunday">Sunday</label>
+                    <input type="number" id="sunday" name="sunday" min="0" max="24" step="0.5" placeholder="0" value="0">
+                </div>
+            </div>
+
+            <button onclick="goToStep2()">Next: Number of Subjects</button>
+        </div>
+
+        <!-- Step 2: Number of Subjects -->
+        <div id="step2" class="step-container" style="display: none;">
+            <h2>Step 2: Number of Subjects</h2>
+            <p class="step-description">Total available hours: <strong id="totalHoursDisplay">0</strong> hours/week</p>
+            
+            <div class="form-group">
+                <label for="numSubjects">How many subjects do you want to plan for?</label>
+                <input 
+                    type="number" 
+                    id="numSubjects" 
+                    name="numSubjects" 
+                    min="1" 
+                    max="10" 
+                    placeholder="Enter number of subjects"
+                    required
+                >
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button onclick="goToStep1()" style="background: #6c757d; flex: 1;">← Back</button>
+                <button onclick="goToStep3()" style="flex: 2;">Next: Enter Subjects</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Subject Details -->
+        <div id="step3" class="step-container" style="display: none;">
+            <h2>Step 3: Subject Details</h2>
+            <p class="step-description">Enter details for each subject</p>
+            
+            <div id="subjectsContainer"></div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="goToStep2()" style="background: #6c757d; flex: 1;">← Back</button>
+                <button onclick="showResults()" style="flex: 2;">Generate Study Plan</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="result" id="result">
+            <h3>📝 Complete Study Plan</h3>
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+        
+        
+
